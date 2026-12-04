@@ -55,10 +55,18 @@ const DemoDropdown = () => {
         customSelectLabel="Select your state"
         styles={{
           containerDir: "column",
-          labelCol: "red",
-          optionBg: "green",
+          labelCol: "#1957f4",
+          labelSize: "20px",
+          optionBg: "#1957f4",
           optionColor: "white",
           selectRadius: "12px",
+          pickerCustomization: "base-select",
+          selectW: "12em",
+          pickerIcon: '"+"',
+          pickerIconColor: "#1957f4",
+          pickerPadding: "8px",
+          pickerBg: "#1957f4bf",
+          pickerRadius: "12px",
         }}
       />
       <Dropdown
@@ -80,6 +88,7 @@ const DemoDropdown = () => {
         <Dropdown
           label="ArrayData"
           options={arrayData}
+          pickerIconAnimated={true}
           // name="department"
           styles={{
             labelCol: "green",
@@ -93,7 +102,16 @@ const DemoDropdown = () => {
             selectBg: "pink",
             selectColor: "purple",
             selectBorderColor: "purple",
-            selectBorderW: "2px",
+            selectBorderW: "5px",
+            pickerCustomization: "base-select",
+            pickerIconColor: "purple",
+            pickerIconRotationDuration: "0.5s",
+            pickerIconSize: "20px",
+            pickerIconWeight: "bold",
+            optionCheckmark: '"✔️"',
+            pickerBorder: "4px yellow solid ",
+            optionBg: "yellow",
+            pickerMargin: "10px 0px",
           }}
         />
         <Dropdown label="ObjectData" options={objectData} name="state" />
