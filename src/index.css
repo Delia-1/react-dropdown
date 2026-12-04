@@ -1,4 +1,3 @@
-/* Add already customed combination --> Just need to pass a className */
 .lrd-container {
   display: flex;
   flex-direction: var(--container-dir, row);
@@ -16,15 +15,79 @@
 .lrd-select {
   border-radius: var(--select-border-radius, 4px);
   font-size: var(--select-option-size, 14px);
-  text-align: var(--select-text-align, auto);
+  text-align: var(--select-text-align, start);
   width: var(--select-w, fit-content);
   background-color: var(--select-bg, white);
   color: var(--select-color, black);
   border-color: var(--select-border-color, black);
   border-width: var(--select-border-width, 1px);
 }
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .lrd-select,
+  .lrd-select::picker(select) {
+    appearance: var(--picker-customization, auto);
+  }
+  /* pass base-select to allow customization  */
+  /* once --select- picker animated you can access other customization props :  */
+
+  .lrd-select::picker-icon {
+    content: var(--picker-icon, counter(fake-counter-name, disclosure-open));
+    height: min-content;
+    color: var(--picker-icon-color, #000000);
+
+    font-size: var(--picker-icon-size, 16px);
+    font-weight: var(--picker-icon-weight, 400);
+    align-self: var(--picker-icon-placement, center);
+  }
+  .lrd-select-rotate::picker-icon {
+    transition: rotate;
+    transition-duration: var(--picker-icon-rotation-duration, 0.4s);
+  }
+
+  .lrd-select-rotate:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  .lrd-option::checkmark {
+    content: var(--option-checkmark, "");
+  }
+
+  .lrd-select::picker(select) {
+    border: var(--picker-border, 1px solid black);
+    background: var(--picker-bg, white);
+    border-radius: var(--picker-radius, 0);
+    padding: var(--picker-padding, 0);
+    margin: var(--picker-margin, 0);
+  }
+}
 
 .lrd-option {
   background-color: var(--option-bg, white);
   color: var(--option-color, black);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .lrd-select::picker-icon {
+    transition: none;
+  }
+}
+
+/* Ajouts
+- custo pickerICon
+  - content
+  -size and weight
+  - rotation mode
+  -placement
+- custo picker
+  - bg -> > preciser dan la doc la diff entre option BG et pickerBG exemple avec le pickerPadding
+  - margin
+  - padding
+  - radius
+- option checkmark
+- prefers-reduced-motion: reduce pour l'anim du picker icon
+
+
+Attention tout sous base-select ne fonctionne pas sur firefox and safari
+- */
+
+/* modifier nom picker-icon-customiation car ca custom tout le picker  */
