@@ -85,16 +85,16 @@ This allows you to separate the displayed text from the actual value.
 
 ## Props
 
-| Prop                 | Type    | Required | Description                                                                                                        |
-| -------------------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------ | --- |
-| `label`              | string  | Yes\*    | Text identifying the dropdown.                                                                                     |
-| `options`            | array   | Yes      | Array of strings or objects containing `label` and `value`.                                                        |
-| `name`               | string  | No       | HTML name attribute used for form submission. Defaults to `label` when omitted.                                    |
-| `customSelectLabel`  | string  | No       | Adds an initial option with a custom label and an empty value.                                                     |
-| `disabled`           | boolean | No       | Disables user interaction with the dropdown and excludes it from form submission. Defaults to `false`.             |
-| `required`           | boolean | No       | Enables native HTML form validation. Defaults to `false`.                                                          |     |
-| `pickerIconAnimated` | boolean | No       | Enables picker icon rotation when the dropdown opens. Defaults to `false`. Requires advanced picker customization. |
-| `styles`             | object  | No       | Allows customization of the dropdown appearance.                                                                   |
+| Prop                 | Type    | Required | Description                                                                                    |
+| -------------------- | ------- | -------- | ---------------------------------------------------------------------------------------------- |
+| `label`              | string  | Yes\*    | Text identifying the dropdown.                                                                 |
+| `options`            | array   | Yes      | Array of strings or objects containing `label` and `value`.                                    |
+| `name`               | string  | No       | HTML name attribute used for form submission. Defaults to `label` when omitted.                |
+| `customSelectLabel`  | string  | No       | Adds an initial option with a custom label and an empty value.                                 |
+| `disabled`           | boolean | No       | Disables user interaction and excludes the dropdown from form submission. Defaults to `false`. |
+| `required`           | boolean | No       | Enables native HTML form validation. Defaults to `false`.                                      |
+| `pickerIconAnimated` | boolean | No       | Enables picker icon rotation. Defaults to `false`. Requires advanced picker customization.     |
+| `styles`             | object  | No       | Allows customization of the dropdown appearance.                                               |
 
 _`label` is intended to be provided for proper identification and usability. Runtime validation is not yet implemented._
 
@@ -281,6 +281,7 @@ This can be particularly useful when advanced picker customization is enabled.
 | `selectBorderColor` | `border-color`     | `black`       | Defines the border color.                    |
 | `selectBorderW`     | `border-width`     | `1px`         | Defines the border width.                    |
 | `selectFont`        | `font-family`      | `sans-serif`  | Defines the dropdown font family.            |
+| `selectPadding`     | `padding`          | `0`           | Defines the dropdown select inner spacing.   |
 
 #### Options
 

@@ -132,8 +132,9 @@ const DemoDropdown = () => {
                 ...baseStyles,
                 containerDir: "row",
                 containerAlignItems: "center",
-                gap: "20px",
+                gap: "10px",
                 selectW: "150px",
+                selectPadding: "5px 2px",
               }}
             />
           </article>
@@ -157,11 +158,15 @@ const DemoDropdown = () => {
               styles={{
                 ...baseStyles,
                 ...pickerStyles,
-                pickerBg: "linear-gradient(135deg, #eef2ff, #ffffff)",
-                pickerIcon: '"⌄"',
-                pickerIconSize: "20px",
+                pickerBg: "linear-gradient(135deg, #dddfffe1, #ffffff)",
+                pickerIcon: '"🔵"',
+                pickerIconSize: "10px",
+                selectPadding: "5px",
                 pickerIconWeight: "bold",
-                pickerBorder: "1px solid #a5b4fc",
+                pickerIconPlacement: "center",
+                pickerBorder: "1px solid #7d91f9",
+                selectFont: "cursive",
+                labelFont: "cursive",
               }}
             />
           </article>
@@ -186,15 +191,15 @@ const DemoDropdown = () => {
               styles={{
                 ...baseStyles,
                 ...pickerStyles,
-                pickerIcon: '"▼"',
-                pickerIconSize: "12px",
+                pickerIcon: '"+"',
+                pickerIconSize: "16px",
                 pickerIconWeight: "bold",
-                pickerIconPlacement: "center",
-                pickerIconRotationDuration: "0.3s",
+                pickerIconRotationDuration: "0.5s",
+                selectPadding: "5px",
                 selectBg: "#eef2ff",
                 selectBorderColor: "#818cf8",
                 pickerBg: "#ffffff",
-                optionCheckmark: '"●"',
+                optionCheckmark: "none",
               }}
             />
           </article>
@@ -225,7 +230,7 @@ const DemoDropdown = () => {
               name="disabledDepartment"
               options={["Sales", "Marketing", "Engineering"]}
               disabled={true}
-              styles={baseStyles}
+              styles={{ ...baseStyles, selectPadding: "2px" }}
             />
           </article>
 
@@ -247,10 +252,16 @@ const DemoDropdown = () => {
                 options={["Sales", "Marketing", "Engineering"]}
                 customSelectLabel="Select a department"
                 required={true}
-                styles={baseStyles}
+                styles={{
+                  ...baseStyles,
+                  selectPadding: "2px",
+                  containerMarginB: "8px",
+                }}
               />
 
-              <button type="submit">Submit</button>
+              <button className="demo-button-tertiary" type="submit">
+                Submit
+              </button>
             </form>
 
             <p className="demo-note">

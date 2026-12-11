@@ -135,7 +135,8 @@
 }
 
 .demo-button-primary,
-.demo-button-secondary {
+.demo-button-secondary,
+.demo-button-tertiary {
   padding: 10px 18px;
   border-radius: 8px;
   font: inherit;
@@ -154,14 +155,20 @@
   background: #4338ca;
 }
 
-.demo-button-secondary {
+.demo-button-secondary,
+.demo-button-tertiary {
   background: white;
   color: #334155;
   border: 1px solid #cbd5e1;
 }
 
-.demo-button-secondary:hover {
+.demo-button-secondary:hover,
+.demo-button-tertiary:hover {
   background: #f1f5f9;
+}
+.demo-button-tertiary {
+  padding: 4px;
+  font-weight: 400;
 }
 
 .demo-result {

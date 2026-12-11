@@ -1,11 +1,5 @@
 import "./index.css";
 
-// disabled dropdown prop to passe an array of disabled options?
-// Make some props mandatory and other optionals for more flexibility
-//disabled field
-// Add toUpperCase option
-// Make type control to get sure of the validity of the data
-
 const Dropdown = ({
   label,
   name,
@@ -33,6 +27,7 @@ const Dropdown = ({
     selectBorderColor,
     selectBorderW,
     selectFont,
+    selectPadding,
     optionBg,
     optionColor,
     optionCheckmark,
@@ -81,6 +76,7 @@ const Dropdown = ({
         "--select-border-color": selectBorderColor,
         "--select-border-width": selectBorderW,
         "--select-font": selectFont,
+        "--select-padding": selectPadding,
         "--option-bg": optionBg,
         "--option-color": optionColor,
         "--option-checkmark": optionCheckmark,

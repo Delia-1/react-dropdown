@@ -23,6 +23,7 @@
   border-color: var(--select-border-color, black);
   border-width: var(--select-border-width, 1px);
   font-family: var(--select-font, sans-serif);
+  padding: var(--select-padding, 0px);
 }
 @supports (appearance: base-select) and selector(::picker(select)) {
   .lrd-select,
