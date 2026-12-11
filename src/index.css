@@ -3,6 +3,7 @@
   flex-direction: var(--container-dir, row);
   gap: var(--container-gap, 0px);
   margin-bottom: var(--container-margin-bottom, 20px);
+  align-items: var(--container-align-items, stretch);
 }
 
 .lrd-label {
@@ -21,6 +22,7 @@
   color: var(--select-color, black);
   border-color: var(--select-border-color, black);
   border-width: var(--select-border-width, 1px);
+  font-family: var(--select-font, sans-serif);
 }
 @supports (appearance: base-select) and selector(::picker(select)) {
   .lrd-select,
