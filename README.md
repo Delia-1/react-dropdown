@@ -86,11 +86,13 @@ This allows you to separate the displayed text from the actual value.
 ## Props
 
 | Prop                 | Type    | Required | Description                                                                                                        |
-| -------------------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------ |
+| -------------------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------ | --- |
 | `label`              | string  | Yes\*    | Text identifying the dropdown.                                                                                     |
 | `options`            | array   | Yes      | Array of strings or objects containing `label` and `value`.                                                        |
 | `name`               | string  | No       | HTML name attribute used for form submission. Defaults to `label` when omitted.                                    |
 | `customSelectLabel`  | string  | No       | Adds an initial option with a custom label and an empty value.                                                     |
+| `disabled`           | boolean | No       | Disables user interaction with the dropdown and excludes it from form submission. Defaults to `false`.             |
+| `required`           | boolean | No       | Enables native HTML form validation. Defaults to `false`.                                                          |     |
 | `pickerIconAnimated` | boolean | No       | Enables picker icon rotation when the dropdown opens. Defaults to `false`. Requires advanced picker customization. |
 | `styles`             | object  | No       | Allows customization of the dropdown appearance.                                                                   |
 
@@ -129,6 +131,79 @@ formData.get("Department");
 ```
 
 **Important:** FormData keys are case-sensitive. If `name` is omitted, changing the `label` also changes the field name used during form submission.
+
+## Native HTML attributes
+
+Light React Dropdown supports the native HTML `disabled`
+and `required` attributes.
+
+Both properties are optional and default to `false`.
+
+### Disabled dropdown
+
+The `disabled` prop prevents user interaction with the dropdown.
+
+```jsx
+<Dropdown
+  label="Department"
+  name="department"
+  options={departments}
+  disabled={true}
+/>
+```
+
+When a dropdown is disabled:
+
+- The user cannot open the dropdown or select another option.
+- The dropdown is skipped during keyboard navigation using Tab.
+- Its name and value are excluded from form submission and FormData.
+- The dropdown is excluded from native form validation.
+
+### Required dropdown
+
+The `required` prop enables native HTML form validation.
+
+```jsx
+<Dropdown
+  label="Department"
+  name="department"
+  options={departments}
+  customSelectLabel="Select a department"
+  required={true}
+/>
+```
+
+The browser prevents form submission until a valid option
+is selected.
+
+> **Important:** To require an explicit user selection,
+> use `customSelectLabel` together with `required`.
+>
+> Without `customSelectLabel`, the first available option
+> is selected by default. If its value is not empty,
+> the required field is already considered valid.
+
+### Combining disabled and required
+
+Both properties can be used together.
+
+```jsx
+<Dropdown
+  label="Department"
+  name="department"
+  options={departments}
+  customSelectLabel="Select a department"
+  disabled={true}
+  required={true}
+/>
+```
+
+When both properties are enabled, the dropdown remains
+disabled and is excluded from native form validation.
+
+These behaviors are provided directly by the native HTML
+`<select>` element and do not require additional JavaScript
+validation logic.
 
 ## Styling
 
@@ -503,6 +578,10 @@ Light React Dropdown is built on the native HTML `<select>` element rather than 
 This approach preserves native browser functionality, including keyboard navigation, focus management and form integration.
 
 The component associates its label with the select element. When using multiple dropdown instances, provide unique label values to avoid duplicate HTML IDs.
+
+The `disabled` and `required` props preserve native HTML
+semantics and browser validation behavior without requiring
+custom JavaScript validation or additional ARIA attributes.
 
 ### Reduced motion
 

@@ -1,18 +1,20 @@
 import "./index.css";
 
-// Make type control to get sure of the validity of the data
+// disabled dropdown prop to passe an array of disabled options?
 // Make some props mandatory and other optionals for more flexibility
 //disabled field
-// prop to passe an array of disabled options?
 // Add toUpperCase option
+// Make type control to get sure of the validity of the data
 
 const Dropdown = ({
   label,
   name,
   options,
   customSelectLabel,
-  pickerIconAnimated,
   styles = {},
+  disabled = false,
+  required = false,
+  pickerIconAnimated,
 }) => {
   const {
     containerDir,
@@ -59,7 +61,7 @@ const Dropdown = ({
 
     return selectedOpt;
   };
-  // Es ce que les variables alourdissent les perfs?
+
   return (
     <div
       style={{
@@ -107,6 +109,8 @@ const Dropdown = ({
           className={
             pickerIconAnimated ? "lrd-select lrd-select-rotate" : "lrd-select"
           }
+          disabled={disabled}
+          required={required}
         >
           {customSelectLabel && (
             <option value="" className="lrd-option">
