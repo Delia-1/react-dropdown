@@ -14,11 +14,13 @@ const Dropdown = ({
   styles = {},
   disabled = false,
   required = false,
+  pickerIconAnimated,
 }) => {
   const {
     containerDir,
     gap,
     containerMarginB,
+    containerAlignItems,
     labelCol,
     labelFont,
     labelSize,
@@ -30,8 +32,22 @@ const Dropdown = ({
     selectColor,
     selectBorderColor,
     selectBorderW,
+    selectFont,
     optionBg,
     optionColor,
+    optionCheckmark,
+    pickerBorder,
+    pickerBg,
+    pickerRadius,
+    pickerPadding,
+    pickerMargin,
+    pickerCustomization,
+    pickerIconColor,
+    pickerIconRotationDuration,
+    pickerIconPlacement,
+    pickerIconSize,
+    pickerIcon,
+    pickerIconWeight,
   } = styles;
   if (!options) {
     return;
@@ -52,6 +68,7 @@ const Dropdown = ({
         "--container-dir": containerDir,
         "--container-gap": gap,
         "--container-margin-bottom": containerMarginB,
+        "--container-align-items": containerAlignItems,
         "--label-color": labelCol,
         "--label-size": labelSize,
         "--label-font": labelFont,
@@ -63,8 +80,22 @@ const Dropdown = ({
         "--select-color": selectColor,
         "--select-border-color": selectBorderColor,
         "--select-border-width": selectBorderW,
+        "--select-font": selectFont,
         "--option-bg": optionBg,
         "--option-color": optionColor,
+        "--option-checkmark": optionCheckmark,
+        "--picker-border": pickerBorder,
+        "--picker-bg": pickerBg,
+        "--picker-radius": pickerRadius,
+        "--picker-padding": pickerPadding,
+        "--picker-margin": pickerMargin,
+        "--picker-customization": pickerCustomization,
+        "--picker-icon-color": pickerIconColor,
+        "--picker-icon-rotation-duration": pickerIconRotationDuration,
+        "--picker-icon-placement": pickerIconPlacement,
+        "--picker-icon-size": pickerIconSize,
+        "--picker-icon": pickerIcon,
+        "--picker-icon-weight": pickerIconWeight,
       }}
     >
       <div className="lrd-container">
@@ -75,7 +106,9 @@ const Dropdown = ({
           id={label}
           name={name || label}
           onChange={handleChange}
-          className="lrd-select"
+          className={
+            pickerIconAnimated ? "lrd-select lrd-select-rotate" : "lrd-select"
+          }
           disabled={disabled}
           required={required}
         >

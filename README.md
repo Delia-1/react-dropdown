@@ -4,6 +4,8 @@ A lightweight React library designed to easily integrate customizable dropdown c
 
 Built on the native HTML `<select>` element, it provides a simple, flexible, and modular solution that adapts to your project's needs.
 
+The library also provides optional advanced picker customization through modern CSS features while preserving native dropdown functionality on unsupported browsers.
+
 ## Installation
 
 Install Light React Dropdown using npm:
@@ -83,13 +85,14 @@ This allows you to separate the displayed text from the actual value.
 
 ## Props
 
-| Prop                | Type   | Required | Description                                                                     |
-| ------------------- | ------ | -------- | ------------------------------------------------------------------------------- |
-| `label`             | string | Yes\*    | Text displayed above the dropdown.                                              |
-| `options`           | array  | Yes      | Array of strings or objects containing `label` and `value`.                     |
-| `name`              | string | No       | HTML name attribute used for form submission. Defaults to `label` when omitted. |
-| `customSelectLabel` | string | No       | Adds an initial option with a custom label and an empty value.                  |
-| `styles`            | object | No       | Allows customization of the dropdown appearance.                                |
+| Prop                 | Type    | Required | Description                                                                                                        |
+| -------------------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------ |
+| `label`              | string  | Yes\*    | Text identifying the dropdown.                                                                                     |
+| `options`            | array   | Yes      | Array of strings or objects containing `label` and `value`.                                                        |
+| `name`               | string  | No       | HTML name attribute used for form submission. Defaults to `label` when omitted.                                    |
+| `customSelectLabel`  | string  | No       | Adds an initial option with a custom label and an empty value.                                                     |
+| `pickerIconAnimated` | boolean | No       | Enables picker icon rotation when the dropdown opens. Defaults to `false`. Requires advanced picker customization. |
+| `styles`             | object  | No       | Allows customization of the dropdown appearance.                                                                   |
 
 _`label` is intended to be provided for proper identification and usability. Runtime validation is not yet implemented._
 
@@ -144,11 +147,13 @@ Each property is optional. If a property is not provided, the component uses its
   options={departments}
   styles={{
     containerDir: "column",
+    containerAlignItems: "center",
     gap: "10px",
     containerMarginB: "20px",
     labelCol: "green",
     labelSize: "20px",
     labelFont: "Arial",
+    selectFont: "Arial",
     selectRadius: "8px",
     selectW: "250px",
     selectOptionSize: "16px",
@@ -167,11 +172,18 @@ Each property is optional. If a property is not provided, the component uses its
 
 #### Container
 
-| Property           | CSS property     | Default | Description                                     |
-| ------------------ | ---------------- | ------- | ----------------------------------------------- |
-| `containerDir`     | `flex-direction` | `row`   | Defines the layout direction.                   |
-| `gap`              | `gap`            | `0px`   | Defines spacing between the label and dropdown. |
-| `containerMarginB` | `margin-bottom`  | `20px`  | Defines the bottom margin.                      |
+| Property              | CSS property     | Default   | Description                                                           |
+| --------------------- | ---------------- | --------- | --------------------------------------------------------------------- |
+| `containerDir`        | `flex-direction` | `row`     | Defines the layout direction.                                         |
+| `containerAlignItems` | `align-items`    | `stretch` | Defines the alignment of the label and dropdown along the cross axis. |
+| `gap`                 | `gap`            | `0px`     | Defines spacing between the label and dropdown.                       |
+| `containerMarginB`    | `margin-bottom`  | `20px`    | Defines the bottom margin.                                            |
+
+The behavior of `containerAlignItems` depends on the container direction.
+
+For example, setting `containerAlignItems` to `center` with a `row` layout vertically aligns the label and dropdown.
+
+This can be particularly useful when advanced picker customization is enabled.
 
 #### Label
 
@@ -188,18 +200,51 @@ Each property is optional. If a property is not provided, the component uses its
 | `selectRadius`      | `border-radius`    | `4px`         | Defines the border radius.                   |
 | `selectW`           | `width`            | `fit-content` | Defines the dropdown width.                  |
 | `selectOptionSize`  | `font-size`        | `14px`        | Defines the text size of the select element. |
-| `selectTextAlign`   | `text-align`       | `auto`        | Defines text alignment.                      |
+| `selectTextAlign`   | `text-align`       | `start`       | Defines text alignment.                      |
 | `selectBg`          | `background-color` | `white`       | Defines the dropdown background color.       |
 | `selectColor`       | `color`            | `black`       | Defines the dropdown text color.             |
 | `selectBorderColor` | `border-color`     | `black`       | Defines the border color.                    |
 | `selectBorderW`     | `border-width`     | `1px`         | Defines the border width.                    |
+| `selectFont`        | `font-family`      | `sans-serif`  | Defines the dropdown font family.            |
 
 #### Options
 
-| Property      | CSS property       | Default | Description                            |
-| ------------- | ------------------ | ------- | -------------------------------------- |
-| `optionBg`    | `background-color` | `white` | Defines the options' background color. |
-| `optionColor` | `color`            | `black` | Defines the options' text color.       |
+| Property          | CSS property       | Default | Description                                                                              |
+| ----------------- | ------------------ | ------- | ---------------------------------------------------------------------------------------- |
+| `optionBg`        | `background-color` | `white` | Defines the options' background color.                                                   |
+| `optionColor`     | `color`            | `black` | Defines the options' text color.                                                         |
+| `optionCheckmark` | `content`          | `""`    | Defines the selected option's checkmark content. Requires advanced picker customization. |
+
+#### Picker customization
+
+| Property              | CSS property | Default | Description                                                      |
+| --------------------- | ------------ | ------- | ---------------------------------------------------------------- |
+| `pickerCustomization` | `appearance` | `auto`  | Enables advanced picker customization when set to `base-select`. |
+
+#### Picker
+
+The following properties require advanced picker customization.
+
+| Property        | CSS property    | Default           | Description                       |
+| --------------- | --------------- | ----------------- | --------------------------------- |
+| `pickerBorder`  | `border`        | `1px solid black` | Defines the picker border.        |
+| `pickerBg`      | `background`    | `white`           | Defines the picker background.    |
+| `pickerRadius`  | `border-radius` | `0`               | Defines the picker border radius. |
+| `pickerPadding` | `padding`       | `0`               | Defines the picker inner spacing. |
+| `pickerMargin`  | `margin`        | `0`               | Defines the picker outer spacing. |
+
+#### Picker icon
+
+The following properties require advanced picker customization.
+
+| Property                     | CSS property          | Default          | Description                                                                            |
+| ---------------------------- | --------------------- | ---------------- | -------------------------------------------------------------------------------------- |
+| `pickerIcon`                 | `content`             | Disclosure arrow | Defines the picker icon content.                                                       |
+| `pickerIconColor`            | `color`               | `#000000`        | Defines the textual icon color.                                                        |
+| `pickerIconSize`             | `font-size`           | `16px`           | Defines the textual icon font size.                                                    |
+| `pickerIconWeight`           | `font-weight`         | `400`            | Defines the textual icon font weight.                                                  |
+| `pickerIconPlacement`        | `align-self`          | `center`         | Defines the picker icon alignment.                                                     |
+| `pickerIconRotationDuration` | `transition-duration` | `0.4s`           | Defines the duration of the picker icon rotation transition when animation is enabled. |
 
 ### CSS values
 
@@ -214,17 +259,18 @@ labelCol: "red";
 selectBg: "#f5f5f5";
 selectColor: "rgb(50, 50, 50)";
 selectBorderColor: "hsl(120, 100%, 25%)";
+pickerIconColor: "#333333";
 ```
 
 **Fonts**
 
-The `labelFont` property accepts valid CSS `font-family` values, including generic font families, system fonts and custom fonts available in the application.
+The `labelFont` and `selectFont` properties accept valid CSS `font-family` values, including generic font families, system fonts and custom fonts available in the application.
 
 ```jsx
 labelFont: "Arial";
 labelFont: "Georgia, serif";
-labelFont: "monospace";
-labelFont: "'Open Sans', sans-serif";
+selectFont: "monospace";
+selectFont: "'Open Sans', sans-serif";
 ```
 
 Custom fonts must already be loaded by the application.
@@ -239,6 +285,54 @@ selectW: "100%";
 selectRadius: "0.5rem";
 gap: "10px";
 containerMarginB: "2em";
+pickerPadding: "10px";
+pickerMargin: "5px";
+pickerIconSize: "20px";
+```
+
+**Content**
+
+The `pickerIcon` and `optionCheckmark` properties accept valid CSS `content` values.
+
+Textual content must include the quotation marks required by CSS.
+
+```jsx
+pickerIcon: '"▼"';
+optionCheckmark: '"✓"';
+```
+
+Images can also be provided using the CSS `url()` function.
+
+```jsx
+pickerIcon: 'url("/icons/arrow.svg")';
+```
+
+To display empty content, use:
+
+```jsx
+pickerIcon: '""';
+optionCheckmark: '""';
+```
+
+**Backgrounds**
+
+Unlike `selectBg` and `optionBg`, which use the CSS `background-color` property, `pickerBg` uses the CSS `background` shorthand property.
+
+It therefore supports colors, gradients, images and other valid CSS background values.
+
+```jsx
+pickerBg: "#f5f5f5";
+pickerBg: "linear-gradient(to bottom, white, lightblue)";
+pickerBg: 'url("/images/background.png") center / cover no-repeat';
+```
+
+**Duration**
+
+The `pickerIconRotationDuration` property accepts valid CSS time values expressed in seconds or milliseconds.
+
+```jsx
+pickerIconRotationDuration: "0.5s";
+pickerIconRotationDuration: "500ms";
 ```
 
 ### Notes
@@ -248,6 +342,233 @@ containerMarginB: "2em";
 - The component uses CSS custom properties internally.
 - Native HTML `<select>` and `<option>` styling may vary depending on the browser and operating system.
 - Some visual aspects of native dropdown options cannot be fully customized through CSS.
+- Advanced picker customization must be explicitly enabled and depends on browser support.
+
+## Advanced picker customization
+
+Light React Dropdown supports advanced customization of the native dropdown picker using modern CSS features.
+
+This functionality is disabled by default to preserve the standard native dropdown behavior.
+
+### Enabling picker customization
+
+To enable advanced customization, set `pickerCustomization` to `base-select` inside the `styles` object.
+
+```jsx
+<Dropdown
+  label="Department"
+  name="department"
+  options={departments}
+  styles={{
+    pickerCustomization: "base-select",
+    containerAlignItems: "center",
+  }}
+/>
+```
+
+On supported browsers, this enables additional customization of the picker, picker icon and selected option's checkmark.
+
+### Customizing the picker
+
+The picker can be customized independently of the select element and its options.
+
+```jsx
+<Dropdown
+  label="Department"
+  options={departments}
+  styles={{
+    pickerCustomization: "base-select",
+    containerAlignItems: "center",
+    pickerBorder: "2px solid green",
+    pickerRadius: "8px",
+    pickerPadding: "10px",
+    pickerMargin: "5px",
+    pickerBg: "linear-gradient(to bottom, white, lightgreen)",
+    optionBg: "transparent",
+    optionColor: "black",
+  }}
+/>
+```
+
+**Understanding picker and option backgrounds**
+
+- `selectBg` defines the background of the select element.
+- `pickerBg` defines the background of the opened picker.
+- `optionBg` defines the background of each individual option.
+
+Since options have a white background by default, they may cover the picker background.
+
+Use `pickerPadding` to create visible spacing around the options or set `optionBg` to `transparent` to display the picker background behind them.
+
+### Customizing and animating the picker icon
+
+The picker icon can be replaced with textual content, Unicode characters or images.
+
+The `pickerIconAnimated` prop enables a 180-degree rotation when the dropdown opens. The icon returns to its initial position when the dropdown closes.
+
+```jsx
+<Dropdown
+  label="Department"
+  options={departments}
+  pickerIconAnimated={true}
+  styles={{
+    pickerCustomization: "base-select",
+    containerAlignItems: "center",
+    pickerIcon: '"▼"',
+    pickerIconColor: "green",
+    pickerIconSize: "20px",
+    pickerIconWeight: "bold",
+    pickerIconPlacement: "center",
+    pickerIconRotationDuration: "0.5s",
+    optionCheckmark: '"✓"',
+  }}
+/>
+```
+
+**Important:** `pickerIconAnimated` is a component prop, not a property of the `styles` object.
+
+The rotation transition duration can be customized independently for each dropdown instance.
+
+### Using imported images
+
+You can use an imported image as a custom picker icon by passing its resolved URL to the CSS `url()` function.
+
+```jsx
+import arrowIcon from "./assets/arrow.svg";
+
+<Dropdown
+  label="Department"
+  options={departments}
+  pickerIconAnimated={true}
+  styles={{
+    pickerCustomization: "base-select",
+    containerAlignItems: "center",
+    pickerIcon: `url("${arrowIcon}")`,
+    pickerIconSize: "0px",
+    pickerIconRotationDuration: "0.4s",
+  }}
+/>;
+```
+
+This example assumes that the application's build tool resolves imported image assets to URLs.
+
+The `pickerIconSize: "0px"` setting can help prevent incorrect rotation behavior with imported images.
+
+See the Known limitations section for more information about image customization.
+
+### Customizing the checkmark
+
+The `optionCheckmark` property allows you to customize the indicator displayed next to the selected option.
+
+```jsx
+<Dropdown
+  label="Department"
+  options={departments}
+  customSelectLabel="Choose a department"
+  styles={{
+    pickerCustomization: "base-select",
+    optionCheckmark: '"✓"',
+  }}
+/>
+```
+
+When advanced picker customization is enabled, the default checkmark content is empty.
+
+You can explicitly provide a checkmark or leave it empty depending on your application's design.
+
+## Browser compatibility
+
+Light React Dropdown uses a progressive enhancement approach to advanced picker customization.
+
+The library checks browser support using the following CSS feature query:
+
+```css
+@supports (appearance: base-select) and selector(::picker(select));
+```
+
+Advanced picker customization is only applied when the required CSS features are supported and `pickerCustomization` is set to `base-select`.
+
+On unsupported browsers, the component falls back to the standard native HTML `<select>` element.
+
+The dropdown remains functional, including option selection and native form submission.
+
+Standard styling properties remain available, although their visual rendering may vary depending on the browser and operating system.
+
+Advanced picker customization, custom picker icons, icon rotation and custom checkmarks depend on the browser's support for modern customizable select features.
+
+## Accessibility
+
+Light React Dropdown is built on the native HTML `<select>` element rather than a custom JavaScript dropdown implementation.
+
+This approach preserves native browser functionality, including keyboard navigation, focus management and form integration.
+
+The component associates its label with the select element. When using multiple dropdown instances, provide unique label values to avoid duplicate HTML IDs.
+
+### Reduced motion
+
+The library respects the user's `prefers-reduced-motion` system preference.
+
+When reduced motion is enabled, the picker icon rotation transition is automatically disabled.
+
+The icon still changes its orientation when the dropdown opens or closes, but the change occurs instantly without an animated transition.
+
+No additional configuration is required.
+
+## Known limitations
+
+### Imported image customization
+
+The following properties apply to textual icons, including the default disclosure arrow and Unicode characters:
+
+- `pickerIconColor`
+- `pickerIconSize`
+- `pickerIconWeight`
+
+These properties use the CSS `color`, `font-size` and `font-weight` properties.
+
+They do not directly control the color, dimensions or weight of imported SVG or raster images provided through `url()`.
+
+When using imported images, prepare the image with the desired dimensions and appearance before importing it into your application.
+
+The visual effect of `pickerIconWeight` on textual icons also depends on the font being used.
+
+### Imported image rotation
+
+During testing, imported images could rotate around an unexpected center when picker icon animation was enabled.
+
+If this behavior occurs, set `pickerIconSize` to `0px`.
+
+```jsx
+pickerIconSize: "0px";
+```
+
+This workaround can prevent the font size from interfering with the rotation of the imported image.
+
+### Picker background visibility
+
+The picker background may be partially or completely covered by individual option backgrounds.
+
+To make the picker background visible, use:
+
+```jsx
+optionBg: "transparent";
+```
+
+Alternatively, use `pickerPadding` to create visible spacing between the picker border and its options.
+
+### Updating customSelectLabel during development
+
+During development, changes to `customSelectLabel` may not always be immediately reflected in the dropdown.
+
+A full page refresh or restarting the development build may be necessary to display the updated label.
+
+### Browser-dependent customization
+
+Advanced picker customization relies on modern CSS features that are not supported uniformly across all browsers.
+
+On unsupported browsers, the component remains functional but advanced visual customization is unavailable.
+
+Native select and option rendering may also vary depending on the browser and operating system.
 
 ## Artifact integrity and provenance
 
