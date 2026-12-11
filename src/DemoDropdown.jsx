@@ -201,13 +201,73 @@ const DemoDropdown = () => {
         </div>
       </section>
 
+      <section className="demo-section demo-card">
+        <span className="demo-category">05 — Native HTML attributes</span>
+        <h2>Disabled and required</h2>
+
+        <p>
+          Light React Dropdown supports native HTML attributes such as disabled
+          and required, without additional JavaScript logic.
+        </p>
+
+        <div className="demo-grid">
+          {/* Disabled dropdown */}
+          <article className=" demo-form-card">
+            <h3>Disabled dropdown</h3>
+
+            <p>
+              Prevents user interaction and excludes the field from form
+              submission.
+            </p>
+
+            <Dropdown
+              label="Disabled department"
+              name="disabledDepartment"
+              options={["Sales", "Marketing", "Engineering"]}
+              disabled={true}
+              styles={baseStyles}
+            />
+          </article>
+
+          {/* Required dropdown */}
+          <article>
+            <h3>Required dropdown</h3>
+
+            <p>Select an option before submitting the form.</p>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                alert("Form successfully submitted!");
+              }}
+            >
+              <Dropdown
+                label="Required department"
+                name="requiredDepartment"
+                options={["Sales", "Marketing", "Engineering"]}
+                customSelectLabel="Select a department"
+                required={true}
+                styles={baseStyles}
+              />
+
+              <button type="submit">Submit</button>
+            </form>
+
+            <p className="demo-note">
+              Use customSelectLabel with required to enforce an explicit user
+              selection. Otherwise, the first option is selected by default.
+            </p>
+          </article>
+        </div>
+      </section>
+
       {/* Form integration */}
 
       <section className="demo-section">
         <h2>Form integration</h2>
 
         <article className="demo-card demo-form-card">
-          <span className="demo-category">05 — Real-world example</span>
+          <span className="demo-category">06 — Real-world example</span>
 
           <h3>Create an employee</h3>
 

@@ -201,3 +201,14 @@
     padding: 24px 16px;
   }
 }
+
+.demo-note {
+  margin-top: 16px;
+  padding: 12px;
+  background-color: #eef2ff;
+  border-left: 3px solid #6366f1;
+  border-radius: 4px;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.5;
+}
