@@ -1,132 +1,285 @@
 import Dropdown from "./Dropdown";
 import { useState } from "react";
+import "./DemoDropdown.css";
+
+const states = [
+  { label: "Virginia", value: "VA" },
+  { label: "Washington", value: "WA" },
+  { label: "West Virginia", value: "WV" },
+  { label: "Wisconsin", value: "WI" },
+  { label: "Wyoming", value: "WY" },
+];
+
+const departments = [
+  "Sales",
+  "Marketing",
+  "Engineering",
+  "Human Resources",
+  "Legal",
+];
+
+const countries = ["France", "Italy", "Germany", "United States"];
+
+const languages = ["English", "French", "Italian", "German"];
+
+const themes = ["Light", "Dark", "System"];
+
+const priorities = ["Low", "Medium", "High", "Urgent"];
+
+const baseStyles = {
+  containerDir: "column",
+  containerAlignItems: "start",
+  containerMarginB: "0px",
+  gap: "8px",
+  labelCol: "#334155",
+  labelSize: "14px",
+  labelFont: "Arial, sans-serif",
+  selectFont: "Arial, sans-serif",
+  selectOptionSize: "14px",
+  selectW: "100%",
+  selectRadius: "8px",
+  selectBg: "#ffffff",
+  selectColor: "#1e293b",
+  selectBorderColor: "#cbd5e1",
+  selectBorderW: "1px",
+};
+
+const pickerStyles = {
+  pickerCustomization: "base-select",
+  pickerBorder: "1px solid #cbd5e1",
+  pickerRadius: "8px",
+  pickerPadding: "6px",
+  pickerMargin: "6px 0px",
+  pickerBg: "#f8fafc",
+  pickerIconColor: "#4f46e5",
+  optionBg: "transparent",
+  optionColor: "#1e293b",
+  optionCheckmark: '"✓"',
+};
 
 const DemoDropdown = () => {
-  const objectData = [
-    {
-      label: "Virginia",
-      value: "VA",
-    },
-    {
-      label: "Washington",
-      value: "WA",
-    },
-    {
-      label: "West Virginia",
-      value: "WV",
-    },
-    {
-      label: "Wisconsin",
-      value: "WI",
-    },
-    {
-      label: "Wyoming",
-      value: "WY",
-    },
-  ];
-
-  const arrayData = [
-    "Sales",
-    "Marketing",
-    "Engineering",
-    "Human Resources",
-    "Legal",
-  ];
   const [data, setData] = useState(null);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const form = e.target;
+
+    const form = e.currentTarget;
     const formData = new FormData(form);
-    const firstName = formData.get("firstName");
-    const state = formData.get("state");
-    const dep = formData.get("ArrayData");
-    const dataUser = { firstName, state, dep };
+
+    const dataUser = {
+      firstName: formData.get("firstName"),
+      state: formData.get("state"),
+      department: formData.get("department"),
+    };
+
     setData(dataUser);
     form.reset();
   };
 
   return (
-    <>
-      <Dropdown
-        label="ObjectData"
-        options={objectData}
-        name="department"
-        customSelectLabel="Select your state"
-        styles={{
-          containerDir: "column",
-          labelCol: "#1957f4",
-          labelSize: "20px",
-          optionBg: "#1957f4",
-          optionColor: "white",
-          selectRadius: "12px",
-          pickerCustomization: "base-select",
-          selectW: "12em",
-          pickerIcon: '"+"',
-          pickerIconColor: "#1957f4",
-          pickerPadding: "8px",
-          pickerBg: "#1957f4bf",
-          pickerRadius: "12px",
-        }}
-      />
-      <Dropdown
-        label="arrayData"
-        options={arrayData}
-        name="state"
-        styles={{
-          selectTextAlign: "center",
-          labelCol: "red",
-          gap: "10px",
-          containerMarginB: "5rem",
-        }}
-      />
+    <main className="demo-page">
+      <header className="demo-header">
+        <span className="demo-badge">React component library</span>
 
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="firstName">First Name</label>
-        <input type="text" name="firstName"></input>
+        <h1>Light React Dropdown</h1>
 
-        <Dropdown
-          label="ArrayData"
-          options={arrayData}
-          pickerIconAnimated={true}
-          // name="department"
-          styles={{
-            labelCol: "green",
-            labelSize: "25px",
-            labelFont: "cursive",
-            selectOptionSize: "25px",
-            selectW: "stretch",
-            containerDir: "column",
-            gap: "0.5rem",
-            selectRadius: "8px",
-            selectBg: "pink",
-            selectColor: "purple",
-            selectBorderColor: "purple",
-            selectBorderW: "5px",
-            pickerCustomization: "base-select",
-            pickerIconColor: "purple",
-            pickerIconRotationDuration: "0.5s",
-            pickerIconSize: "20px",
-            pickerIconWeight: "bold",
-            optionCheckmark: '"✔️"',
-            pickerBorder: "4px yellow solid ",
-            optionBg: "yellow",
-            pickerMargin: "10px 0px",
-          }}
-        />
-        <Dropdown label="ObjectData" options={objectData} name="state" />
-        <button type="submit">Save</button>
-      </form>
-      <br />
-      <br />
-      <br />
-      {data && (
-        <p>
-          Hello {data.firstName}({data.state}), you're the lead of the{" "}
-          {data.dep} department
-        </p>
-      )}
-    </>
+        <p>Lightweight, customizable and built on the native HTML select.</p>
+
+        <div className="demo-tags">
+          <span>Native HTML</span>
+          <span>CSS customization</span>
+          <span>Progressive enhancement</span>
+        </div>
+      </header>
+
+      <section className="demo-section">
+        <h2>Explore the components</h2>
+
+        <div className="demo-grid">
+          {/* Native dropdown */}
+
+          <article className="demo-card">
+            <span className="demo-category">01 — Native</span>
+
+            <h3>Basic dropdown</h3>
+
+            <p>A simple native dropdown with no additional configuration.</p>
+
+            <Dropdown
+              label="Country"
+              name="country"
+              options={countries}
+              customSelectLabel="Select a country"
+            />
+          </article>
+
+          {/* Horizontal layout */}
+
+          <article className="demo-card">
+            <span className="demo-category">02 — Layout</span>
+
+            <h3>Horizontal layout</h3>
+
+            <p>
+              Control the direction, alignment and spacing of your dropdown.
+            </p>
+
+            <Dropdown
+              label="Language"
+              name="language"
+              options={languages}
+              styles={{
+                ...baseStyles,
+                containerDir: "row",
+                containerAlignItems: "center",
+                gap: "20px",
+                selectW: "150px",
+              }}
+            />
+          </article>
+
+          {/* Custom picker */}
+
+          <article className="demo-card">
+            <span className="demo-category">03 — Custom picker</span>
+
+            <h3>Appearance settings</h3>
+
+            <p>
+              Customize the picker background, borders and selected option
+              indicator.
+            </p>
+
+            <Dropdown
+              label="Theme"
+              name="theme"
+              options={themes}
+              styles={{
+                ...baseStyles,
+                ...pickerStyles,
+                pickerBg: "linear-gradient(135deg, #eef2ff, #ffffff)",
+                pickerIcon: '"⌄"',
+                pickerIconSize: "20px",
+                pickerIconWeight: "bold",
+                pickerBorder: "1px solid #a5b4fc",
+              }}
+            />
+          </article>
+
+          {/* Animated picker */}
+
+          <article className="demo-card">
+            <span className="demo-category">04 — Animation</span>
+
+            <h3>Task priority</h3>
+
+            <p>
+              Customize and animate the picker icon when opening the dropdown.
+            </p>
+
+            <Dropdown
+              label="Priority"
+              name="priority"
+              options={priorities}
+              customSelectLabel="Select a priority"
+              pickerIconAnimated={true}
+              styles={{
+                ...baseStyles,
+                ...pickerStyles,
+                pickerIcon: '"▼"',
+                pickerIconSize: "12px",
+                pickerIconWeight: "bold",
+                pickerIconPlacement: "center",
+                pickerIconRotationDuration: "0.3s",
+                selectBg: "#eef2ff",
+                selectBorderColor: "#818cf8",
+                pickerBg: "#ffffff",
+                optionCheckmark: '"●"',
+              }}
+            />
+          </article>
+        </div>
+      </section>
+
+      {/* Form integration */}
+
+      <section className="demo-section">
+        <h2>Form integration</h2>
+
+        <article className="demo-card demo-form-card">
+          <span className="demo-category">05 — Real-world example</span>
+
+          <h3>Create an employee</h3>
+
+          <p>
+            Combine native form submission with different dropdown data formats.
+          </p>
+
+          <form onSubmit={handleSubmit} className="demo-form">
+            <div className="demo-field">
+              <label htmlFor="firstName">First name</label>
+
+              <input
+                id="firstName"
+                type="text"
+                name="firstName"
+                placeholder="John"
+              />
+            </div>
+
+            <Dropdown
+              label="Department"
+              name="department"
+              options={departments}
+              customSelectLabel="Select a department"
+              pickerIconAnimated={true}
+              styles={{
+                ...baseStyles,
+                ...pickerStyles,
+                pickerIcon: '"▼"',
+                pickerIconSize: "12px",
+              }}
+            />
+
+            <Dropdown
+              label="State"
+              name="state"
+              options={states}
+              customSelectLabel="Select a state"
+              pickerIconAnimated={true}
+              styles={{
+                ...baseStyles,
+                ...pickerStyles,
+                pickerIcon: '"▼"',
+                pickerIconSize: "12px",
+              }}
+            />
+
+            <div className="demo-actions">
+              <button type="reset" className="demo-button-secondary">
+                Reset
+              </button>
+
+              <button type="submit" className="demo-button-primary">
+                Save employee
+              </button>
+            </div>
+          </form>
+
+          {data && (
+            <div className="demo-result" role="status">
+              <h4>Submitted form data</h4>
+
+              <pre>{JSON.stringify(data, null, 2)}</pre>
+            </div>
+          )}
+        </article>
+      </section>
+
+      <footer className="demo-footer">
+        Light React Dropdown — Built on native HTML and modern CSS.
+      </footer>
+    </main>
   );
 };
 
