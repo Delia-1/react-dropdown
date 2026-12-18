@@ -565,18 +565,58 @@ Light React Dropdown uses a progressive enhancement approach to advanced picker 
 The library checks browser support using the following CSS feature query:
 
 ```css
-@supports (appearance: base-select) and selector(::picker(select));
+@supports (appearance: base-select) and selector(::picker(select)) {
+  /* Advanced picker customization */
+}
 ```
 
 Advanced picker customization is only applied when the required CSS features are supported and `pickerCustomization` is set to `base-select`.
 
 On unsupported browsers, the component falls back to the standard native HTML `<select>` element.
 
-The dropdown remains functional, including option selection and native form submission.
+The dropdown remains functional, including option selection, keyboard navigation, native validation and form submission.
 
 Standard styling properties remain available, although their visual rendering may vary depending on the browser and operating system.
 
+### Browser compatibility matrix
+
+The following results are based on manual desktop browser testing of version 0.2.0 using the production build of the interactive demo.
+
+| Feature                       | Chrome 158 | Edge 159 | Firefox 162 | Safari 18 |
+| ----------------------------- | ---------- | -------- | ----------- | --------- |
+| Rendering and alignment       | ✅         | ✅       | ✅          | ✅        |
+| Option selection              | ✅         | ✅       | ✅          | ✅        |
+| Standard styling              | ✅         | ✅       | ✅          | ✅        |
+| Advanced picker customization | ✅         | ✅       | ⚠️          | ➖        |
+| Picker icon customization     | ✅         | ✅       | ➖          | ➖        |
+| Picker icon animation         | ✅         | ✅       | ➖          | ➖        |
+| Custom option checkmark       | ✅         | ✅       | ➖          | ➖        |
+| Disabled attribute            | ✅         | ✅       | ✅          | ✅        |
+| Required attribute            | ✅         | ✅       | ✅          | ✅        |
+| Keyboard navigation           | ✅         | ✅       | ✅          | ✅        |
+| Form submission and reset     | ✅         | ✅       | ✅          | ✅        |
+| No console errors             | ✅         | ✅       | ✅          | ✅        |
+
+**Legend:**
+
+- ✅ Fully supported in the tested environment.
+- ⚠️ Partially supported.
+- ➖ Advanced customization unavailable; native functionality remains available.
+
+### Tested browser versions
+
+| Browser | Version            |
+| ------- | ------------------ |
+| Chrome  | 158.0.8127.108     |
+| Edge    | 159.0.4402.55      |
+| Firefox | 162.0.1            |
+| Safari  | 18 (macOS Sequoia) |
+
+All essential dropdown functionality passed manual testing across the four tested browsers.
+
 Advanced picker customization, custom picker icons, icon rotation and custom checkmarks depend on the browser's support for modern customizable select features.
+
+These results reflect the tested browser versions and do not guarantee identical behavior across older or newer versions, operating systems or mobile browsers.
 
 ## Accessibility
 
@@ -652,9 +692,29 @@ A full page refresh or restarting the development build may be necessary to disp
 
 Advanced picker customization relies on modern CSS features that are not supported uniformly across all browsers.
 
-On unsupported browsers, the component remains functional but advanced visual customization is unavailable.
+The following limitations were observed during manual browser testing of version 0.2.0.
 
-Native select and option rendering may also vary depending on the browser and operating system.
+#### Firefox
+
+- Advanced picker customization is partially supported.
+- Custom picker icons are not rendered.
+- Picker icon rotation is unavailable, including animation of the native fallback icon.
+- Custom option checkmarks are not displayed.
+
+#### Safari
+
+- Advanced picker customization is unavailable.
+- Custom picker icons are not rendered.
+- Picker icon rotation is unavailable.
+- Native option checkmarks remain visible instead of the requested custom checkmark.
+
+These limitations do not prevent the dropdown from functioning correctly.
+
+Option selection, keyboard navigation, native form validation, disabled and required attributes, form submission and reset remain functional across all tested browsers.
+
+Native select and option rendering may vary depending on the browser and operating system.
+
+These observations apply to the browser versions listed in the Browser compatibility section.
 
 ## Artifact integrity and provenance
 
