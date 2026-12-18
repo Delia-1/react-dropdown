@@ -6,6 +6,12 @@ Built on the native HTML `<select>` element, it provides a simple, flexible, and
 
 The library also provides optional advanced picker customization through modern CSS features while preserving native dropdown functionality on unsupported browsers.
 
+## Live Demo
+
+Explore the component and its customization options through the interactive demo.
+
+[Try Light React Dropdown](https://delia-1.github.io/react-dropdown/)
+
 ## Installation
 
 Install Light React Dropdown using npm:
