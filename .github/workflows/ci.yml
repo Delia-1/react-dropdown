@@ -36,6 +36,10 @@ jobs:
             -Dsonar.organization=delia-1
             -Dsonar.projectKey=Delia-1_react-dropdown
             -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
+            -Dsonar.tests=src/__tests__
+            -Dsonar.test.inclusions=src/__tests__/**
+            -Dsonar.exclusions=src/__tests__/**
+            -Dsonar.coverage.exclusions=src/DemoDropdown.jsx
       - name: Build Library
         run: npm run build
       - name: Pack Library
